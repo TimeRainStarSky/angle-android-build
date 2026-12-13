@@ -1,1 +1,1 @@
-setprop persist.graphics.egl ""
+resetprop -pd persist.graphics.egl

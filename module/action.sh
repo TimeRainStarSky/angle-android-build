@@ -1,10 +1,9 @@
 MODPATH="${0%/*}"
 EGL=$(getprop persist.graphics.egl)
 if [ "$EGL" = angle ]; then
-  EGL=
+  resetprop -pd persist.graphics.egl
 else
-  EGL=angle
+  setprop persist.graphics.egl angle
 fi
-setprop persist.graphics.egl "$EGL"
 sh "$MODPATH/service.sh"
 grep -oE '\[.*\]' "$MODPATH/module.prop"
